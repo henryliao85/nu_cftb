@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Distribution name (what pip installs). Keeping "package" as requested.
+name = "package"
+version = "0.1.0"
+description = "Tools for Virasoro recursion and conformal field theory bootstrap calculations."
+readme = "README.md"
+requires-python = ">=3.9"
+
+# Assumes you have a LICENSE file in the project root.
+license = { file = "LICENSE" }
+
+authors = [
+  { name = "Henry Liao", email = "henryliao.physics@gmail.com" }
+]
+
+keywords = [
+  "conformal field theory",
+  "bootstrap",
+  "virasoro",
+  "physics",
+  "optimization",
+  "evolutionary algorithms",
+]
+
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  # Change this if your LICENSE file is not MIT:
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+# Core runtime dependencies based on your imports:
+#   numpy, torch, numba (for cuda), matplotlib (for plotting)
+dependencies = [
+  "numpy",
+  "torch",
+  "numba",
+  "matplotlib",
+]
+
+[project.optional-dependencies]
+# Optional: needed only for CMA-ES demo via EvoTorch.
+evotorch = [
+  "evotorch",
+]
+
+# Optional: tools for development
+dev = [
+  "pytest",
+  "black",
+  "flake8",
+]
+
+# Optional: tools for working with notebooks and plots interactively
+notebooks = [
+  "jupyter",
+  "matplotlib",
+]
+
+[project.urls]
+Homepage = "https://github.com/henryliao85/nu_cftb"
+Repository = "https://github.com/henryliao85/nu_cftb"
+Issues = "https://github.com/henryliao85/nu_cftb/issues"
+
+[tool.setuptools]
+# Include non-.py files specified in [tool.setuptools.package-data] in wheels/sdist
+include-package-data = true
+
+[tool.setuptools.packages.find]
+# Your package directory is named "package" and lives at the project root.
+where = ["."]
+include = ["package", "package.*"]
+
+[tool.setuptools.package-data]
+# Ship your JSON and NPY data files inside the wheel.
+"package.virasoro_recursion" = [
+  "virasoro_coeffs.json",
+  "precalculated_data/*.npy",
+]

@@ -1,0 +1,104 @@
+# --------------------------------------
+# Python bytecode / cache
+# --------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --------------------------------------
+# C extensions
+# --------------------------------------
+*.so
+
+# --------------------------------------
+# Distribution / packaging
+# --------------------------------------
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --------------------------------------
+# Virtual environments
+# --------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.venv*/
+venv*/
+env*/
+
+# --------------------------------------
+# Jupyter notebooks
+# --------------------------------------
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# --------------------------------------
+# Project-specific outputs
+# --------------------------------------
+results/
+*/results/
+logs/
+*.log
+tmp/
+temp/
+
+# (Note) We deliberately DO NOT ignore *.npy or *.json globally,
+# because the package relies on data files in:
+#   package/virasoro_recursion/precalculated_data/*.npy
+#   package/virasoro_recursion/virasoro_coeffs.json
+
+# --------------------------------------
+# Test / coverage tooling
+# --------------------------------------
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --------------------------------------
+# Type checking / static analysis
+# --------------------------------------
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# --------------------------------------
+# IDE / editor junk
+# --------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*.vim
+*.iml
+
+# --------------------------------------
+# OS-specific cruft
+# --------------------------------------
+.DS_Store
+.DS_Store?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --------------------------------------
+# Misc
+# --------------------------------------
+*.bak
+*.tmp
