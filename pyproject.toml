@@ -5,8 +5,8 @@ build-backend = "setuptools.build_meta"
 [project]
 # Distribution name (what pip installs). Keeping "package" as requested.
 name = "package"
-version = "0.1.0"
-description = "Tools for Virasoro recursion and conformal field theory bootstrap calculations."
+version = "0.2.0"
+description = "Tools for Virasoro recursion and conformal field theory bootstrap calculations (Numba-CUDA + pure-Torch backends)."
 readme = "README.md"
 requires-python = ">=3.9"
 
@@ -36,16 +36,25 @@ classifiers = [
   "Operating System :: OS Independent",
 ]
 
-# Core runtime dependencies based on your imports:
-#   numpy, torch, numba (for cuda), matplotlib (for plotting)
+# Core runtime dependencies:
+#   numpy, torch (Torch backend runs on CPU or CUDA),
+#   pandas (mm_module), matplotlib (plotting).
+# numba is now OPTIONAL: only needed for the Numba-CUDA backend (env_th);
+# without it the package auto-falls back to the pure-Torch backend.
 dependencies = [
   "numpy",
   "torch",
-  "numba",
+  "pandas",
   "matplotlib",
 ]
 
 [project.optional-dependencies]
+# Numba-CUDA kernels (env_th / virasoro_rec) for NVIDIA GPU machines:
+#   pip install -e ".[cuda]"
+cuda = [
+  "numba",
+]
+
 # Optional: needed only for CMA-ES demo via EvoTorch.
 evotorch = [
   "evotorch",

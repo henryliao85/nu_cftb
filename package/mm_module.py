@@ -30,7 +30,7 @@ import torch
 import matplotlib.pyplot as plt
 import itertools
 
-from .virasoro_recursion.env_th import (
+from .virasoro_recursion import (
     least_sq_std_rew_and_c_th,
     load_coeffs_packed_split,
     generate_gaussian_points,
